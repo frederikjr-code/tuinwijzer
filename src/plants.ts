@@ -1,7 +1,8 @@
 // Snoeigegevens: algemene richtlijnen voor een Nederlandse tuin.
 // months = maanden (1-12) waarin je snoeit ([] = geen snoei nodig); tip = wat en hoe.
-// De lijst PLANTS hieronder voegt drie bronnen samen: de eigen basislijst, de top 100 vaste planten
-// (vasteplanten.ts) en de inheemse planten (inheemseplanten.ts).
+// De lijst PLANTS hieronder voegt vier bronnen samen: de eigen basislijst, de top 100 vaste planten
+// (vasteplanten.ts), de inheemse planten (inheemseplanten.ts) en een beplantingsplan (beplantingsplan.ts).
+import { BEPLANTINGSPLAN, EIGENSCHAPPEN, OOK_INHEEMS_BEPLANTINGSPLAN } from './beplantingsplan';
 import { GRONDSOORT, type Grondsoort } from './grondsoorten';
 import { INHEEMSE_PLANTEN, OOK_INHEEMS } from './inheemseplanten';
 import { type Grond, type Licht, VASTE_PLANTEN } from './vasteplanten';
@@ -82,7 +83,7 @@ const BASE_PLANTS: Plant[] = [
   { id: 'siergras', name: 'Siergras', group: 'Vaste planten & kruiden', months: [3], tip: 'Terugknippen tot zo\'n 10–15 cm voordat het nieuwe gras uitloopt. Wintergroene soorten alleen uitkammen.' },
 ];
 
-/** Alle planten: basislijst + vaste planten + inheemse planten, met inheems-label waar dat klopt. */
+/** Alle planten: basislijst + vaste planten + inheemse planten + beplantingsplan, met inheems-label waar dat klopt. */
 export const PLANTS: Plant[] = (() => {
   const list: Plant[] = BASE_PLANTS.map((p) => ({ ...p }));
   const byId = new Map(list.map((p) => [p.id, p]));
@@ -107,12 +108,24 @@ export const PLANTS: Plant[] = (() => {
     byId.set(p.id, p);
   }
 
+  for (const b of BEPLANTINGSPLAN) {
+    const p: Plant = { ...b };
+    list.push(p);
+    byId.set(p.id, p);
+  }
+
+  for (const [id, props] of Object.entries(EIGENSCHAPPEN)) {
+    const p = byId.get(id);
+    if (p) Object.assign(p, props);
+    else if (import.meta.env.DEV) console.error(`beplantingsplan: "${id}" bestaat niet`);
+  }
+
   for (const p of list) {
     p.grondsoort = GRONDSOORT[p.id];
     if (!p.grondsoort && import.meta.env.DEV) console.error(`grondsoorten: "${p.id}" heeft geen grondsoort`);
   }
 
-  for (const id of OOK_INHEEMS) {
+  for (const id of [...OOK_INHEEMS, ...OOK_INHEEMS_BEPLANTINGSPLAN]) {
     const p = byId.get(id);
     if (p) p.inheems = true;
     else if (import.meta.env.DEV) console.error(`OOK_INHEEMS: "${id}" bestaat niet`);
