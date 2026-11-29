@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Formulieren</title>
+  </head>
+  <body>
+    <!--
+      Voor Netlify Forms: zo herkent Netlify het formulier "plant-suggestie" bij de deploy.
+      Het echte formulier staat in de app (SuggestPlant in src/App.tsx) en verstuurt naar dit bestand.
+      Veldnamen moeten exact overeenkomen met wat de app meestuurt.
+    -->
+    <form name="plant-suggestie" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="plant-suggestie" />
+      <input type="text" name="plant" />
+      <textarea name="toelichting"></textarea>
+      <input name="bot-field" />
+    </form>
+  </body>
+</html>
