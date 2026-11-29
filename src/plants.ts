@@ -171,7 +171,7 @@ export function buildIcs(plants: Plant[]): string {
   const year = new Date().getFullYear();
   const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/[,;]/g, (m) => '\\' + m).replace(/\n/g, '\\n');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tuinwijzer//Snoeikalender//NL', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Snoeikalender'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//De Snoeikalender//Snoeikalender//NL', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Snoeikalender'];
   for (const p of plants) {
     for (const m of p.months) {
       const d = `${year}${String(m).padStart(2, '0')}01`;

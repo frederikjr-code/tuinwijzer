@@ -47,17 +47,6 @@ const SUBTITLE: Record<Page, string> = {
   water: 'Moet ik vandaag water geven?',
 };
 
-/** Blaadje met een schuine snoeisnede aan de steel. */
-function Logo() {
-  return (
-    <svg className="logo" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M8 24C7 13 14 5 27 5c0 13-8 20-19 19Z" className="logo-leaf" />
-      <path d="M8 24 19 13" className="logo-vein" />
-      <path d="M8 24 4.5 27.5M3 26l3 3" className="logo-stem" />
-    </svg>
-  );
-}
-
 type Toast = { text: string; undo: () => void };
 
 /** Melding met "ongedaan maken" die na 8 seconden vanzelf verdwijnt. */
@@ -94,12 +83,9 @@ export default function App({ page }: { page: Page }) {
   return (
     <main className="wrap">
       <header className="top">
-        <a className="brand" href="/" aria-label="Tuinwijzer, naar de homepage">
-          <Logo />
-          <div>
-            <h1>Tuinwijzer</h1>
-            <p>{SUBTITLE[page]}</p>
-          </div>
+        <a className="brand" href="/" aria-label="De Snoeikalender, naar de homepage">
+          <h1><img className="logo" src="/snoeikalender-logo.svg" alt="De Snoeikalender" width="230" height="37" /></h1>
+          <p>{SUBTITLE[page]}</p>
         </a>
         <nav className="nav" aria-label="Hoofdmenu">
           {NAV.map((n) => (
@@ -837,7 +823,7 @@ function PrintPoster({ plants }: { plants: Plant[] }) {
           </li>
         ))}
       </ol>
-      <p className="poster-foot">Gemaakt met Tuinwijzer. Snoeiadvies is een algemene richtlijn, per soort en ras kan het afwijken.</p>
+      <p className="poster-foot">Gemaakt met De Snoeikalender. Snoeiadvies is een algemene richtlijn, per soort en ras kan het afwijken.</p>
     </div>
   );
 }
