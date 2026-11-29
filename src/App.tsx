@@ -1021,7 +1021,7 @@ function PlantPicker({ mine, toggle }: { mine: string[]; toggle: (id: string) =>
 
 /**
  * Suggestie voor een plant die nog ontbreekt. Gaat via Netlify Forms: het formulier "plant-suggestie"
- * staat ook verborgen in index.html, zodat Netlify het bij de build herkent.
+ * staat ook verborgen in public/__forms.html, zodat Netlify het bij de deploy herkent.
  */
 function SuggestPlant({ initial }: { initial: string }) {
   const [open, setOpen] = useState(false);
@@ -1043,7 +1043,7 @@ function SuggestPlant({ initial }: { initial: string }) {
     try {
       if (DEMO === null) {
         const body = new URLSearchParams({ 'form-name': 'plant-suggestie', plant: plant.trim(), toelichting: note.trim(), 'bot-field': bot });
-        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
+        const res = await fetch('/__forms.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
         if (!res.ok) throw new Error(String(res.status));
       }
       setState('sent');
@@ -1073,7 +1073,8 @@ function SuggestPlant({ initial }: { initial: string }) {
   }
 
   return (
-    <form className="suggest form" name="plant-suggestie" onSubmit={submit}>
+    <form className="suggest form" name="plant-suggestie" method="POST" onSubmit={submit}>
+      <input type="hidden" name="form-name" value="plant-suggestie" />
       <h4 className="stitle">Stel een plant voor</h4>
       <label>
         <span>Naam van de plant</span>
