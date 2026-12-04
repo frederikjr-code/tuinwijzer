@@ -1,0 +1,15 @@
+{
+  "name": "tuinwijzer-eslint",
+  "private": true,
+  "type": "module",
+  "description": "ESLint-tooling, apart omdat typescript-eslint nog TypeScript ≤6 nodig heeft terwijl de app TypeScript 7 gebruikt.",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

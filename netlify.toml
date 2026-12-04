@@ -20,3 +20,28 @@
   from = "/water/"
   to = "/water"
   status = 301
+
+# Security headers voor alle pagina's.
+# CSP: alleen eigen bestanden, plus Open-Meteo (weer + plaatsnaam zoeken) voor fetch.
+# Formulieren posten naar /__forms.html (Netlify Forms, same-origin); .ics-download via blob:.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = """\
+      default-src 'self'; \
+      script-src 'self'; \
+      style-src 'self'; \
+      img-src 'self' data: blob:; \
+      font-src 'self'; \
+      connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; \
+      manifest-src 'self'; \
+      worker-src 'self'; \
+      object-src 'none'; \
+      base-uri 'self'; \
+      form-action 'self'; \
+      frame-ancestors 'none'; \
+      upgrade-insecure-requests"""
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
