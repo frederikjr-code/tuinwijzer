@@ -13,6 +13,11 @@ updates:
     directory: /tools/eslint
     schedule:
       interval: weekly
+    ignore:
+      # typescript-eslint ondersteunt TypeScript 7 nog niet (peer: typescript <6.1).
+      # Haal deze regel weg zodra typescript-eslint TS 7 ondersteunt.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       eslint-tooling:
         patterns: ['*']
