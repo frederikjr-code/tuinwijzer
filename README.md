@@ -27,7 +27,11 @@ Open-Meteo levert per dag de neerslag en de referentieverdamping (ET₀, FAO-met
 npm install
 npm run dev        # ontwikkelserver op http://localhost:5173
 npm run build      # productiebuild in dist/
+npm run lint:setup # eenmalig: ESLint-tooling installeren in tools/eslint
+npm run lint       # oxlint + ESLint
 ```
+
+ESLint staat in een eigen pakket ([tools/eslint](tools/eslint)) omdat typescript-eslint nog TypeScript ≤ 6 nodig heeft, terwijl de app TypeScript 7 gebruikt.
 
 Voeg `?demo` toe aan de URL om de app met voorbeeld-weerdata te bekijken.
 

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint && npm run lint:eslint",
+    "lint:eslint": "node tools/eslint/node_modules/eslint/bin/eslint.js -c tools/eslint/eslint.config.js .",
+    "lint:setup": "npm ci --prefix tools/eslint",
     "preview": "vite preview"
   },
   "dependencies": {
