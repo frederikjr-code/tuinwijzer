@@ -305,6 +305,9 @@ p { margin: 0; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .actions .btn { margin-top: 0; }
+.printwrap { display: inline-flex; align-items: center; gap: 10px; }
+.printcount { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.printcount b { color: var(--ink); font-weight: 600; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
 .btn.ghost:hover { background: rgb(20 48 42 / 0.06); }
 

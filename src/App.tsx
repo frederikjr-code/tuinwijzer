@@ -591,6 +591,23 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const byId = new Map(PLANTS.map((p) => [p.id, p]));
 const plantCount = (n: number) => `${n} ${n === 1 ? 'plant' : 'planten'}`;
 
+/** Hoeveel snoeikalenders er (door iedereen) al geprint zijn. Telt mee bij elke afdruk, ook via Cmd/Ctrl+P. */
+function usePrintCount(active: boolean) {
+  const [count, setCount] = useState<number | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    const ok = (r: Response) => (r.ok ? r.json() : Promise.reject(r));
+    fetch('/api/prints').then(ok).then((d) => setCount(d.count)).catch(() => {});
+    const onPrint = () => {
+      setCount((c) => (c === null ? c : c + 1));
+      fetch('/api/prints', { method: 'POST', keepalive: true }).then(ok).then((d) => setCount(d.count)).catch(() => {});
+    };
+    window.addEventListener('beforeprint', onPrint);
+    return () => window.removeEventListener('beforeprint', onPrint);
+  }, [active]);
+  return count;
+}
+
 function Pruning({ mine, setMine }: { mine: string[]; setMine: (ids: string[]) => void }) {
   const [toast, setToast] = useToast();
   const month = new Date().getMonth() + 1;
@@ -598,6 +615,7 @@ function Pruning({ mine, setMine }: { mine: string[]; setMine: (ids: string[]) =
   // In de volgorde waarin je ze koos, zodat een nieuwe plant achteraan verschijnt.
   const plants = mine.map((id) => byId.get(id)).filter((p): p is Plant => !!p);
   const pruned = plants.filter((p) => p.months.length > 0); // planten zonder snoei komen niet in de agenda
+  const prints = usePrintCount(plants.length > 0);
   const nowList = plants.filter((p) => p.months.includes(month));
   const nextList = plants.filter((p) => p.months.includes(next) && !p.months.includes(month));
   // Nog niets gekozen: laat zien wat je nu in het algemeen snoeit, populaire planten eerst.
@@ -683,7 +701,14 @@ function Pruning({ mine, setMine }: { mine: string[]; setMine: (ids: string[]) =
           <ul className="pcards">{plants.map((p) => <PlantCard key={p.id} p={p} month={month} />)}</ul>
 
           <div className="actions">
-            <button className="btn" onClick={() => window.print()}>Printen voor in de schuur</button>
+            <span className="printwrap">
+              <button className="btn" onClick={() => window.print()}>Printen voor in de schuur</button>
+              {prints !== null && prints > 0 && (
+                <span className="printcount" aria-live="polite">
+                  <b>{prints.toLocaleString('nl-NL')}</b> keer geprint
+                </span>
+              )}
+            </span>
             <button className="btn ghost" onClick={download} disabled={pruned.length === 0}>Zet in mijn agenda (.ics)</button>
           </div>
           <p className="muted small">
