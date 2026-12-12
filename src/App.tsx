@@ -620,7 +620,7 @@ function Pruning({ mine, setMine }: { mine: string[]; setMine: (ids: string[]) =
   const nextList = plants.filter((p) => p.months.includes(next) && !p.months.includes(month));
   // Nog niets gekozen: laat zien wat je nu in het algemeen snoeit, populaire planten eerst.
   const rank = (p: Plant) => (POPULAR.includes(p.id) ? POPULAR.indexOf(p.id) : POPULAR.length);
-  const suggestions = PLANTS.filter((p) => p.months.includes(month)).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+  const suggestions = PLANTS.filter((p) => p.months.includes(month)).sort((a, b) => rank(a) - rank(b)).slice(0, 2);
 
   const toggle = (id: string) => setMine(mine.includes(id) ? mine.filter((x) => x !== id) : [...mine, id]);
   const clearAll = () => {
@@ -641,12 +641,18 @@ function Pruning({ mine, setMine }: { mine: string[]; setMine: (ids: string[]) =
   return (
     <div className="section prune">
       <section className="block" aria-labelledby="now-h">
-        <h2 id="now-h">Nu snoeien <span className="hsub">in {MONTHS_LONG[month - 1]}</span></h2>
+        <h2 id="now-h">
+          Nu snoeien <span className="hsub">in {MONTHS_LONG[month - 1]}</span>
+          {plants.length === 0 && suggestions.length > 0 && <span className="egtag">Voorbeeld</span>}
+        </h2>
         {plants.length === 0 ? (
           suggestions.length > 0 ? (
             <>
-              <p className="lead">Dit kun je nu snoeien. Voeg je planten toe voor een eigen kalender.</p>
-              <ul className="tips">
+              <p className="lead">
+                Een paar voorbeelden van wat je in {MONTHS_LONG[month - 1]} snoeit. Voeg hieronder je eigen planten toe en je ziet
+                hier precies wat er in jouw tuin te doen is.
+              </p>
+              <ul className="tips example">
                 {suggestions.map((p) => <PlantTip key={p.id} p={p} month={month} added={mine.includes(p.id)} onAdd={() => toggle(p.id)} />)}
               </ul>
             </>

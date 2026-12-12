@@ -375,6 +375,13 @@ footer { color: var(--muted); font-size: 14px; line-height: 1.6; margin-top: 80p
 .prune .block + .block { margin-top: 48px; }
 .prune .block > h2, .prune .block > .sechead { margin-bottom: 18px; }
 .hsub { font-weight: 400; color: var(--muted); }
+/* Zolang je nog geen planten hebt gekozen, is "Nu snoeien" een voorbeeld. */
+.egtag {
+  display: inline-block; margin-left: 10px; padding: 1px 9px; border-radius: 999px; vertical-align: 3px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.6;
+  color: var(--muted); border: 1px dashed var(--line-strong);
+}
+.tips.example { opacity: 0.85; }
 .prune .lead { color: var(--muted); font-size: 16px; margin-bottom: 18px; }
 .tbody { flex: 1; min-width: 0; }
 .thead { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
